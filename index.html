@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#eef6f3" />
+  <meta name="apple-mobile-web-app-title" content="Pitchlings" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <title>Pitchlings</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
+  <script type="module" crossorigin src="./assets/index-k4Ft_Qup.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B_jUOc7C.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ============ TOP BAR (resources, sound, microphone, settings) ============ -->
+    <header id="topbar" class="hidden">
+      <div class="brand" aria-hidden="true">🎵</div>
+      <div id="hud-top-left">
+        <div class="resource-chip" id="chip-shards" title="Star Shards">⭐ <span id="res-shards">0</span></div>
+        <div class="resource-chip" id="chip-notes" title="Note Coins">🎵 <span id="res-notes">0</span></div>
+      </div>
+      <div id="hud-top-right">
+        <button class="hud-btn" id="btn-speak" title="Read aloud" aria-label="Read instructions aloud" aria-pressed="false">🗣️</button>
+        <button class="hud-btn" id="btn-sound" title="Sound on/off" aria-label="Sound on or off">🔊</button>
+        <button class="hud-btn hidden" id="btn-mic" title="Microphone" aria-label="Microphone and singing range">🎙️</button>
+        <button class="hud-btn" id="btn-settings" title="Settings and backup" aria-label="Settings and backup">⚙️</button>
+      </div>
+    </header>
+
+    <!-- ============ THE MUSIC PARK + HOME SETTLEMENT GARDEN ============ -->
+    <main id="world-view" class="hidden" aria-label="The music world"></main>
+    <main id="park-view" class="hidden" aria-label="Pitchlings Park"></main>
+    <main id="settlement-view" class="hidden" aria-label="Home Settlement garden"></main>
+
+    <!-- ============ DOCK: always-available Park, All activities, Creatures, Garden ============ -->
+    <nav id="dock" class="hidden" aria-label="Main">
+      <button class="dock-btn" id="dock-park" type="button"><span aria-hidden="true">🏞️</span><b>Park</b></button>
+      <button class="dock-btn" id="dock-all" type="button"><span aria-hidden="true">🎯</span><b>All activities</b></button>
+      <button class="dock-btn" id="btn-collection" type="button"><span aria-hidden="true">📖</span><b>Creatures</b></button>
+      <button class="dock-btn" id="btn-build" type="button"><span aria-hidden="true">🏡</span><b>Garden</b></button>
+    </nav>
+
+    <!-- ============ HUD messages ============ -->
+    <div id="hud" class="hidden">
+      <div id="objective-banner" class="hidden"></div>
+      <div id="toast-area" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <div id="title-screen">
+      <div class="title-inner">
+        <h1 class="game-logo">PITCH<span>LINGS</span></h1>
+        <p class="tagline">A music park full of creature friends</p>
+        <button id="btn-start" class="big-btn" disabled>Loading…</button>
+        <p id="start-status" role="status"></p>
+        <p class="hint">Sound starts after you tap Play 🎧<br/>Best with headphones or speakers</p>
+        <p class="hint hint-small">🎙️ Singing games use your microphone only on this device — never recorded or sent.<br/>💾 Progress saves on this device. Backups are in ⚙️ Settings.</p>
+      </div>
+    </div>
+
+    <!-- ============ CHALLENGE OVERLAY ============ -->
+    <div id="challenge-overlay" class="overlay hidden">
+      <div class="panel challenge-panel" role="dialog" aria-modal="true" aria-labelledby="ch-title">
+        <div class="panel-header">
+          <h2 id="ch-title">Challenge</h2>
+          <button class="close-btn" id="ch-close" aria-label="Close">✖</button>
+        </div>
+        <div id="ch-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ MUSIC THEORY ACTIVITIES (workshop, hall, circle) ============ -->
+    <div id="theory-overlay" class="overlay hidden">
+      <div class="panel theory-panel" role="dialog" aria-modal="true" aria-labelledby="theory-title">
+        <div class="panel-header">
+          <h2 id="theory-title">Music</h2>
+          <button class="close-btn" id="theory-close" aria-label="Close">✖</button>
+        </div>
+        <div id="theory-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ PARK GAMES (Starfall Landing, Tuning Garden, ...) ============ -->
+    <div id="game-overlay" class="overlay hidden">
+      <div class="panel game-panel" role="dialog" aria-modal="true" aria-labelledby="game-title">
+        <div class="panel-header">
+          <h2 id="game-title">Game</h2>
+          <button class="close-btn" id="game-close" aria-label="Close">✖</button>
+        </div>
+        <div id="game-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ ALL ACTIVITIES ============ -->
+    <div id="activities-overlay" class="overlay hidden">
+      <div class="panel wide-panel" role="dialog" aria-modal="true" aria-labelledby="activities-title">
+        <div class="panel-header">
+          <h2 id="activities-title">🎯 All activities</h2>
+          <button class="close-btn" id="activities-close" aria-label="Close">✖</button>
+        </div>
+        <div id="activities-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ SETTINGS + BACKUP ============ -->
+    <div id="settings-overlay" class="overlay hidden">
+      <div class="panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="panel-header">
+          <h2 id="settings-title">⚙️ Settings</h2>
+          <button class="close-btn" id="settings-close" aria-label="Close">✖</button>
+        </div>
+        <div id="settings-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ COLLECTION BOOK ============ -->
+    <div id="collection-overlay" class="overlay hidden">
+      <div class="panel wide-panel" role="dialog" aria-modal="true" aria-labelledby="collection-title">
+        <div class="panel-header">
+          <h2 id="collection-title">📖 Creature Collection <span id="collection-count"></span></h2>
+          <button class="close-btn" id="col-close" aria-label="Close">✖</button>
+        </div>
+        <div id="collection-grid"></div>
+        <div id="creature-detail" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- ============ MIC DIALOG ============ -->
+    <div id="mic-overlay" class="overlay hidden">
+      <div class="panel" role="dialog" aria-modal="true" aria-labelledby="mic-title">
+        <div class="panel-header"><h2 id="mic-title">🎙️ Microphone</h2></div>
+        <div id="mic-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ GENERIC MODAL ============ -->
+    <div id="modal-overlay" class="overlay hidden">
+      <div class="panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="panel-header">
+          <h2 id="modal-title">Info</h2>
+          <button class="close-btn" id="modal-close" aria-label="Close">✖</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
