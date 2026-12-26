@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#eef6f3" />
@@ -12,8 +13,8 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <title>Pitchlings</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
-  <script type="module" crossorigin src="./assets/index-k4Ft_Qup.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B_jUOc7C.css">
+  <script type="module" crossorigin src="./assets/index-CyR2sl04.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BFJ8Mk9V.css">
 </head>
 <body>
   <div id="app">
@@ -21,8 +22,8 @@
     <header id="topbar" class="hidden">
       <div class="brand" aria-hidden="true">🎵</div>
       <div id="hud-top-left">
-        <div class="resource-chip" id="chip-shards" title="Star Shards">⭐ <span id="res-shards">0</span></div>
-        <div class="resource-chip" id="chip-notes" title="Note Coins">🎵 <span id="res-notes">0</span></div>
+        <div class="resource-chip" id="chip-shards" title="Star Shards"><span aria-hidden="true">⭐</span> <span class="sr-only">Star Shards:</span> <span id="res-shards">0</span></div>
+        <div class="resource-chip" id="chip-notes" title="Note Coins"><span aria-hidden="true">🎵</span> <span class="sr-only">Note Coins:</span> <span id="res-notes">0</span></div>
       </div>
       <div id="hud-top-right">
         <button class="hud-btn" id="btn-speak" title="Read aloud" aria-label="Read instructions aloud" aria-pressed="false">🗣️</button>
@@ -58,7 +59,8 @@
         <p class="tagline">A music park full of creature friends</p>
         <button id="btn-start" class="big-btn" disabled>Loading…</button>
         <p id="start-status" role="status"></p>
-        <p class="hint">Sound starts after you tap Play 🎧<br/>Best with headphones or speakers</p>
+        <noscript><p class="hint"><b>Pitchlings needs JavaScript and sound (Web Audio) to play.</b><br/>Please turn on JavaScript, or open this page in Safari, Chrome or Firefox.</p></noscript>
+        <p class="hint">Sound starts after you tap Play 🎧<br/>Best with headphones or speakers<br/>No sound on iPhone? Check the side switch.</p>
         <p class="hint hint-small">🎙️ Singing games use your microphone only on this device — never recorded or sent.<br/>💾 Progress saves on this device. Backups are in ⚙️ Settings.</p>
       </div>
     </div>
@@ -133,7 +135,10 @@
     <!-- ============ MIC DIALOG ============ -->
     <div id="mic-overlay" class="overlay hidden">
       <div class="panel" role="dialog" aria-modal="true" aria-labelledby="mic-title">
-        <div class="panel-header"><h2 id="mic-title">🎙️ Microphone</h2></div>
+        <div class="panel-header">
+          <h2 id="mic-title">🎙️ Microphone</h2>
+          <button class="close-btn" id="mic-dialog-close" aria-label="Close">✖</button>
+        </div>
         <div id="mic-body"></div>
       </div>
     </div>
