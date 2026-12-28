@@ -2,15 +2,16 @@
 // - Installs every file the game needs, so it plays with no connection.
 // - The page itself is fetched fresh when online (so a new version is seen),
 //   and comes from the cache when offline or when the server answers with an
-//   error of its own (500 and up).
+//   error of its own (500 and up). The kept page is only ever the one that was
+//   installed together with its own files, never a newer page on its own.
 // - Built files have content hashes in their names, so they are served from
 //   the cache first.
 // - A new version waits until every Pitchlings tab is closed before taking
 //   over, so a running game never loses a file it still needs.
 // - Nothing about the player is stored here: progress stays in localStorage,
 //   and nothing is sent anywhere.
-const CACHE = 'pitchlings-28f782cf01c9';
-const FILES = ["./","./assets/index-BFJ8Mk9V.css","./assets/index-CyR2sl04.js","./assets/main-DEb26Q3Z.js","./assets/worldView-fYvcR-yI.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./manifest.webmanifest"];
+const CACHE = 'pitchlings-4f2e8981f2ca';
+const FILES = ["./","./assets/index-BFJ8Mk9V.css","./assets/index-DvLhX680.js","./assets/main-SG6TMTgW.js","./assets/worldView-_IftePeD.js","./index.html","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
@@ -30,7 +31,6 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./', copy)); }
         return res.status >= 500 ? saved(req).then((r) => r || res) : res;
       }, () => saved(req)),
     );
