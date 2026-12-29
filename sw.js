@@ -10,8 +10,8 @@
 //   over, so a running game never loses a file it still needs.
 // - Nothing about the player is stored here: progress stays in localStorage,
 //   and nothing is sent anywhere.
-const CACHE = 'pitchlings-4f2e8981f2ca';
-const FILES = ["./","./assets/index-BFJ8Mk9V.css","./assets/index-DvLhX680.js","./assets/main-SG6TMTgW.js","./assets/worldView-_IftePeD.js","./index.html","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./manifest.webmanifest"];
+const CACHE = 'pitchlings-687dece80616';
+const FILES = ["./","./assets/index-BFJ8Mk9V.css","./assets/index-DIqIKvJm.js","./assets/main-BzoTGGHf.js","./assets/worldView-DEhSKb9h.js","./index.html","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
